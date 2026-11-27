@@ -1,4 +1,0 @@
-Training data,Test accuracy,Test F1,Status
-Real-data training baseline,0.8458476169412805,0.552344251766217,Completed
-Vanilla GAN synthetic training,,,Failed: only one class generated
-WGAN-GP synthetic training,0.4689815326772089,0.20941718801448797,Completed

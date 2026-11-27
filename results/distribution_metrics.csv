@@ -1,3 +1,0 @@
-Model,Numeric mean abs diff,Numeric std abs diff,Average numeric KS statistic,Categorical frequency abs diff
-Vanilla GAN,0.09666657,0.083989695,0.7795288652952886,0.15134326
-WGAN-GP,0.10323793,0.059654843,0.7053393686605366,0.1370033
