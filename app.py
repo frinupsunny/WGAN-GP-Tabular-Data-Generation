@@ -83,11 +83,9 @@ def decode_records(generated, config, scaler):
     return output[ordered]
 
 st.title("Synthetic Bank Marketing Data Generator")
-st.caption("Phase 4 demonstration | WGAN-GP | UCI Bank Marketing dataset")
+st.caption("WGAN-GP | Synthetic Tabular Data Generation | UCI Bank Marketing Dataset")
 st.write(
-    "Generate artificial customer and campaign records using the WGAN-GP Generator "
-    "trained in Phase 3. The generated records are synthetic and should not be treated "
-    "as real customers or as automatically privacy-safe data."
+    "Generate synthetic customer and campaign records using the trained WGAN-GP model. These records are artificially generated and should not be interpreted as real customer data or assumed to be privacy-safe."
 )
 
 try:
@@ -126,12 +124,13 @@ if generate:
 
 if st.session_state.synthetic_df is None:
     st.info("Choose the number of records and click **Generate synthetic data** in the sidebar.")
-    st.subheader("About this demonstration")
+    st.subheader("How It Works")
     st.markdown(
-        "- Loads the trained WGAN-GP Generator from Phase 3.\n"
-        "- Converts generated numeric values back to the dataset's original scales.\n"
-        "- Converts categorical output groups to their highest-scoring category.\n"
-        "- Provides a preview and downloadable CSV file."
+        "- Loads the trained WGAN-GP generator.\n"
+        "- Transforms generated numerical values back to the dataset's original scale.\n"
+        "- Converts categorical outputs into their highest-scoring categories.\n"
+        "- Displays a preview of the generated records.\n"
+        "- Provides an option to download the synthetic dataset as a CSV file."
     )
 else:
     synthetic_df = st.session_state.synthetic_df
@@ -163,6 +162,5 @@ else:
 
 st.divider()
 st.caption(
-    "Academic prototype only. Synthetic data quality and privacy are not guaranteed. "
-    "The Phase 3 evaluation identified limitations in distribution fidelity and downstream utility."
+    "**Note:** This application is an academic prototype. Synthetic data may not fully preserve the statistical properties of the original dataset, and privacy protection is not guaranteed. Generated records should not be treated as real customer information."
 )
