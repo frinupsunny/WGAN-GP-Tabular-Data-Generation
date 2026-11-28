@@ -216,6 +216,5 @@ Open the local address displayed in the terminal, usually:
 ## Author
 
 **Frinu P. Sunny**  
-M.Sc. Statistics and Data Science
 
 GitHub: https://github.com/frinupsunny
