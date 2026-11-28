@@ -1,100 +1,220 @@
-# WGAN-GP Synthetic Bank Marketing Data Generator
+# Improving Synthetic Tabular Data Generation Using WGAN-GP
 
-**CAC Project – Phase 4: Real-World Deployment (Demo)**
+An academic project exploring and implementing synthetic tabular data generation using Generative Adversarial Networks (GANs) and Wasserstein GAN with Gradient Penalty (WGAN-GP), based on the UCI Bank Marketing dataset.
 
-This repository contains a Streamlit demonstration for the WGAN-GP model trained in Phase 3 of the project:
+## Project Overview
 
-> Improving Synthetic Tabular Data Generation Using Wasserstein Generative Adversarial Networks with Gradient Penalty (WGAN-GP)
+This project investigates generative models for producing synthetic tabular data. It examines the limitations of conventional GAN training and implements WGAN-GP as an alternative approach.
 
-## What the application does
+The project progresses through four phases, from comparative research and bottleneck identification to model implementation, evaluation, and interactive application development.
 
-- Loads the trained WGAN-GP Generator.
-- Generates synthetic Bank Marketing records from random latent noise.
-- Converts numeric features back to their original units using the training-split scaler.
-- Converts generated categorical one-hot groups into category labels.
-- Displays a preview, numerical summaries and target-category counts.
-- Allows generated records to be downloaded as a CSV file.
+A Streamlit application is also provided to generate, preview, explore, and download synthetic Bank Marketing records using the trained WGAN-GP generator.
 
-This is an academic prototype. Generated records are artificial and must not be interpreted as real customers. Synthetic generation does not guarantee privacy, statistical fidelity or suitability for operational banking decisions.
+## Project Objectives
 
-## Project structure
+- Study different generative approaches for tabular data.
+- Identify training challenges in conventional GANs.
+- Implement and compare Vanilla GAN and WGAN-GP.
+- Evaluate the quality and usefulness of generated synthetic data.
+- Develop an interactive application using the trained WGAN-GP generator.
+
+## Project Phases
+
+### Phase 1 – Comparative Study
+
+- Studied GANs, Variational Autoencoders (VAEs), Transformers, and Diffusion Models.
+- Compared their approaches to synthetic data generation.
+- Selected GAN-based generation for implementation.
+
+### Phase 2 – Bottleneck Identification
+
+- Identified training instability as a challenge in traditional GANs.
+- Examined limitations of conventional GAN training.
+- Proposed WGAN-GP as the selected approach to investigate.
+
+### Phase 3 – Implementation and Evaluation
+
+- Implemented Vanilla GAN and WGAN-GP using the UCI Bank Marketing dataset.
+- Trained both models for 50 epochs.
+- Evaluated generated data using distribution similarity metrics and downstream predictive utility.
+- Compared numerical and categorical feature distributions.
+- Documented the strengths and limitations of both models.
+
+### Phase 4 – Application Development
+
+- Developed an interactive Streamlit application.
+- Integrated the trained WGAN-GP generator.
+- Added controls for synthetic record generation and random seed selection.
+- Implemented generated-data preview and numerical summaries.
+- Added target distribution and selected-feature visualizations.
+- Provided CSV download functionality.
+
+## Dataset
+
+**UCI Bank Marketing Dataset**
+
+- Original records: 45,211
+- Features: 17
+- Missing values: None
+- Data types: Numerical and categorical
+
+The dataset contains information related to bank marketing campaigns and customer characteristics.
+
+Dataset source: [UCI Machine Learning Repository – Bank Marketing](https://archive.ics.uci.edu/dataset/222/bank+marketing)
+
+## Model Configuration
+
+| Parameter | Value |
+|---|---:|
+| Models | Vanilla GAN and WGAN-GP |
+| Training epochs | 50 |
+| Batch size | 256 |
+| Input noise dimension | 64 |
+| Output feature dimension | 53 |
+| WGAN-GP critic iterations | 3 |
+| Gradient penalty coefficient | 10 |
+
+## Experimental Evaluation
+
+The Phase 3 experiments produced mixed results:
+
+- WGAN-GP achieved a lower average numerical KS statistic than Vanilla GAN.
+- WGAN-GP achieved a lower categorical frequency difference.
+- WGAN-GP achieved a lower numerical standard deviation difference.
+- Vanilla GAN achieved a slightly lower numerical mean difference.
+- Vanilla GAN experienced target-class collapse, preventing the planned downstream Logistic Regression evaluation.
+- WGAN-GP showed limited downstream predictive utility.
+
+These findings indicate that WGAN-GP performed better on several distribution-related measures, but did not outperform Vanilla GAN on every metric. Further improvements are required to enhance synthetic-data quality and utility.
+
+## Streamlit Application
+
+The application provides the following features:
+
+- Configurable synthetic record generation.
+- Random seed selection.
+- Generated-data preview.
+- Numerical feature summary.
+- Target distribution visualization.
+- Selected numerical feature visualization.
+- CSV download of generated records.
+
+The application is an academic prototype. Generated records should not be treated as real customer information or assumed to be privacy-safe.
+
+## Technologies Used
+
+- Python
+- PyTorch
+- Streamlit
+- Pandas
+- NumPy
+- Scikit-learn
+- Matplotlib
+- Google Colab
+
+## Repository Structure
 
 ```text
-CAC_GAN_WGAN_GP_Phase4/
-├── app.py
-├── requirements.txt
-├── README.md
-├── .gitignore
-├── experiment_config.json
-├── bank-full.csv
+CAC_Project/
+│
+├── Phase1/
+│   └── Phase1_Report.pdf
+│
+├── Phase2/
+│   └── Phase2_Report.pdf
+│
+├── Phase3/
+│   ├── bank/
+│   ├── model/
+│   ├── CAC_Phase3.ipynb
+│   ├── Phase3_Report.pdf
+│   └── results/
+│
+├── Phase4/
+│   ├── CAC_Phase4_Final_Academic_Report.docx
+│   ├── Application_Screenshots/
+│   └── Generated_Output/
+│
 ├── models/
-│   └── wgan_gp_generator.pth
-└── results/
-    ├── distribution_metrics.csv
-    ├── downstream_utility.csv
-    ├── training_curves.png
-    ├── distribution_age.png
-    ├── distribution_balance.png
-    ├── distribution_day.png
-    └── distribution_duration.png
+├── app.py
+├── bank-full.csv
+├── experiment_config.json
+├── requirements.txt
+├── .gitignore
+└── README.md
 ```
 
-## Run locally
+*The folder names and filenames above are representative. Adjust them to match the actual files in the repository.*
 
-Python 3.10 or later is recommended.
+## Run the Application Locally
 
-### 1. Create and activate a virtual environment
+### 1. Clone the repository
 
-Windows PowerShell:
+```bash
+git clone https://github.com/frinupsunny/WGAN-GP-Tabular-Data-Generation.git
+```
+
+### 2. Navigate to the project directory
+
+```bash
+cd WGAN-GP-Tabular-Data-Generation
+```
+
+### 3. Create a virtual environment
+
+```bash
+python -m venv .venv
+```
+
+### 4. Activate the environment (Windows PowerShell)
 
 ```powershell
-python -m venv .venv
-.venv\Scripts\Activate.ps1
+.\.venv\Scripts\Activate.ps1
 ```
 
-### 2. Install dependencies
+### 5. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 3. Start Streamlit
+### 6. Run the Streamlit application
 
 ```bash
 streamlit run app.py
 ```
 
-The app will open in your browser, usually at `http://localhost:8501`.
+Open the local address displayed in the terminal, usually:
 
-## Deploy using Streamlit Community Cloud
+`http://localhost:8501`
 
-1. Push this repository to GitHub.
-2. Sign in to Streamlit Community Cloud using your GitHub account.
-3. Choose **Create app** and select this repository.
-4. Set the main file path to `app.py`.
-5. Deploy the application.
+## Limitations
 
-The repository includes the trained model and public UCI dataset required by the app. Check the repository's file sizes and hosting limits before deployment.
+- Generated records may not fully reproduce the original dataset's statistical properties.
+- Target-class imbalance may affect downstream analytical usefulness.
+- Some generated numerical values may require domain-specific validation.
+- Distribution similarity does not guarantee downstream predictive utility.
+- Synthetic data generation does not automatically guarantee privacy protection.
 
-## Model and preprocessing details
+## Future Enhancements
 
-The app uses the WGAN-GP Generator architecture and dimensions recorded in `experiment_config.json`. The scaler is refitted using the same 80:20 stratified training split and seed (42) as the Phase 3 notebook, so inverse scaling follows the experiment's preprocessing approach.
+- Improve distribution fidelity and downstream utility.
+- Introduce domain-aware validation and post-processing.
+- Improve representation of minority target classes.
+- Conduct formal privacy-risk evaluation.
+- Explore additional generative model architectures.
+- Consider hosted deployment after further testing.
 
-## Phase 3 experiment summary
+## References
 
-The supplied Phase 3 run trained Vanilla GAN and WGAN-GP for 50 epochs. Recorded training times were approximately 47.73 seconds and 126.20 seconds respectively. The evaluation CSV files are included under `results/`.
+1. Gulrajani, I., Ahmed, F., Arjovsky, M., Dumoulin, V., & Courville, A. (2017). Improved Training of Wasserstein GANs. *Advances in Neural Information Processing Systems, 30*. https://papers.nips.cc/paper/7159-improved-training-of-wasserstein-gans
 
-The evaluation showed mixed distribution results. WGAN-GP had lower values on three of the four reported distribution-difference measures, but its downstream utility was limited. Vanilla GAN generated only one target class in the supplied run, so the downstream classifier could not be fitted. These limitations are retained rather than hidden.
+2. Moro, S., Cortez, P., & Rita, P. (2014). A data-driven approach to predict the success of bank telemarketing. *Decision Support Systems, 62*, 22–31. https://doi.org/10.1016/j.dss.2014.03.001
 
-## Dataset acknowledgement
+3. UCI Machine Learning Repository. Bank Marketing Dataset. https://archive.ics.uci.edu/dataset/222/bank+marketing
 
-Bank Marketing dataset, UCI Machine Learning Repository. Dataset description cites:
+## Author
 
-Moro, S., Laureano, R., & Cortez, P. (2011). *Using Data Mining for Bank Direct Marketing: An Application of the CRISP-DM Methodology*. Proceedings of the European Simulation and Modelling Conference, pp. 117–121.
+**Frinu P. Sunny**  
 
-Dataset page: https://archive.ics.uci.edu/dataset/222/bank+marketing
-
-## Authors
-
-Frinu P Sunny  
-M.Sc. Statistics and Data Science
+GitHub: https://github.com/frinupsunny
